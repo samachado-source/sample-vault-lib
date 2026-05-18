@@ -38,5 +38,20 @@
 
     setSuccess(btn) {
         btn.className = "w3-button w3-block w3-section w3-round w3-green";
-    }
+    },
+     okLogin() {
+
+    const loginRes = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            username: 'pepe',
+            password: '12345'
+        })
+    });
+
+    return await loginRes.json();
+}
 };

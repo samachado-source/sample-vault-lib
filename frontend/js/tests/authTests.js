@@ -28,7 +28,7 @@ testUtils.createTestButton("Test Login - Password Incorrecto (Pepe y 123)", asyn
     const data = await response.json();
     testUtils.log(data);
 
-    if (response.ok) {
+    if (response.status == 401) {
         // Guardamos el token para los siguientes tests de samples
         localStorage.setItem('test_token', data.token);
         testUtils.setSuccess(btn);
@@ -63,6 +63,31 @@ testUtils.createTestButton("Test Login - Error en la ruta del Método HTTP", asy
     testUtils.log(data);
 
     if (response.ok) {
+        // Guardamos el token para los siguientes tests de samples
+        localStorage.setItem('test_token', data.token);
+        testUtils.setSuccess(btn);
+    }
+});
+
+testUtils.createTestButton("Test Registro - Usuario Nuevo", async (btn) => {
+
+
+      // Username dinámico usando timestamp
+    const dynamicUsername = `sandra_${Date.now()}`;
+
+    const response = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            username: dynamicUsername,
+            password: '123456'
+        })
+    });
+
+    const data = await response.json();
+    testUtils.log(data);
+
+    if (response.status == 201) {
         // Guardamos el token para los siguientes tests de samples
         localStorage.setItem('test_token', data.token);
         testUtils.setSuccess(btn);

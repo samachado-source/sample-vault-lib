@@ -50,6 +50,7 @@ class AuthController
                 message: "Error interno durante el registro.", 
                 error: error.message 
             });
+            
         }
     }
 
